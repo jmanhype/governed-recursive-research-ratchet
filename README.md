@@ -3,10 +3,10 @@
        alt="Governed Recursive Research Ratchet: operator authorization, PAIVOT governance, bounded runner, isolated candidate, independent evaluator, durable evidence, and separate human decisions.">
 </p>
 
-GRRR is a governed research system for autonomous coding agents: untrusted
-candidates run in isolation, an independent evaluator reproduces evidence, and
-humans—not the optimizing agent—decide whether a result or verification contract
-is admitted.
+GRRR is a governed research system for autonomous coding agents. Untrusted
+candidates run in isolation. An independent evaluator reproduces the evidence.
+Humans then decide if a result or a verification contract is admitted. The
+optimizing agent does not make that decision.
 
 > **Status: research prototype, not a product release.**
 > The public default branch is `epic/GRRR-2t3h`. The old `main` branch is the
@@ -36,25 +36,25 @@ contract admission or promotion authority.
 
 ## What currently works
 
-This repository contains source, tests, evidence, and governed workflows—not a
-finished end-to-end product.
+This repository contains source, tests, evidence, and governed workflows. It is
+not a finished end-to-end product.
 
-Implemented or retained in the current integrated branch include:
+The current integrated branch includes:
 
-- bounded runner lifecycle surfaces;
-- trusted-observation and isolated corpus prerequisites;
-- protected accounting/recovery records;
-- durable evidence and safe-stop components;
-- replay prerequisite and successor-contract validation;
-- capstone backend contracts, schemas, launch/review components, and journal;
+- bounded runner lifecycle surfaces.
+- trusted-observation and isolated corpus prerequisites.
+- protected accounting/recovery records.
+- durable evidence and safe-stop components.
+- replay prerequisite and successor-contract validation.
+- capstone backend contracts, schemas, launch/review components, and journal.
 - independently reviewed fail-closed report and status work on story branches.
 
 Not completed on this integrated branch:
 
-- the full live operator capstone;
-- reliable end-to-end independent replay under all gates;
-- final contract admission and promotion qualification;
-- autonomous implementation patch generation;
+- the full live operator capstone.
+- reliable end-to-end independent replay under all gates.
+- final contract admission and promotion qualification.
+- autonomous implementation patch generation.
 - a stable public API, package, installer, or production deployment.
 
 Accepted work may exist on story branches before it is merged. In particular,
@@ -64,8 +64,8 @@ planner.
 
 ## Quick source inspection
 
-There is no installer and no curl installation path. The repository is intended
-to be inspected and tested from a clone.
+There is no installer and no curl installation path. Inspect and test the
+repository from a clone.
 
 ```bash
 git clone https://github.com/jmanhype/governed-recursive-research-ratchet.git
@@ -106,15 +106,15 @@ The required suite has been developed and exercised on installed Python 3.9,
 ### Optional governance workflow
 
 The Paivot control plane (`pvg` and `nd`) is not bundled as a package dependency.
-It is used by the project workflow to claim, deliver, review, accept, and merge
+The project workflow uses it to claim, deliver, review, accept, and merge
 stories. GitHub visibility does not install or configure Paivot.
 
 ### Live isolation and replay
 
-Runtime execution additionally requires explicitly reviewed local assets and
-permissions, including a pinned target, trusted runtime identity, offline VM or
+Live runs also require local assets and permissions that an operator reviewed
+in advance: a pinned target, a trusted runtime identity, an offline VM or
 equivalent isolation, protected evidence/accounting stores, and operator
-authorization. Those assets are intentionally not auto-provisioned.
+authorization. GRRR does not auto-provision those assets.
 
 ## Repository layout
 
@@ -203,7 +203,7 @@ Bounded synthetic walkthrough entrypoint. It does not modify PAIVOT core.
 ```
 
 `start` requires exact policy, challenge, and variant inputs. Help output is a
-safe way to inspect the grammar; do not invent identifiers.
+safe way to inspect the grammar. Do not invent identifiers.
 
 ### `scripts/grrr-review`
 
@@ -229,7 +229,7 @@ Prepares and runs reviewed capstone plans.
 ./scripts/capstone-driver run --plan PLAN.json --request REQUEST.json
 ```
 
-Malformed, stale, unauthorized, or incomplete requests are expected to fail.
+Malformed, stale, unauthorized, or incomplete requests fail.
 Do not create requests by copying private or production data.
 
 ### `scripts/test-story`
@@ -287,12 +287,12 @@ quantity of agent-proposed changes.
 4. **Close the verification ratchet:** independently reproduce a defect, review
    it, admit a contract, and prove recurrence rejection.
 5. **Evaluate optional research components:** Jev prioritization, Harness²-style
-   adaptation, and Sean Chatman’s Anti-Cheat Scorecard remain measured candidates,
+   adaptation, and Sean Chatman's Anti-Cheat Scorecard remain measured candidates,
    not trusted prerequisites.
 
 ## Troubleshooting
 
-### “I cloned the repository but saw no code”
+### "I cloned the repository but saw no code"
 
 The old `main` branch is only the early Discovery & Framing snapshot. Switch to
 the integrated branch:
@@ -303,7 +303,7 @@ git switch epic/GRRR-2t3h
 
 The GitHub default branch has also been changed to this branch.
 
-### “The backend suite ran zero tests”
+### "The backend suite ran zero tests"
 
 Run the suite file directly and check its printed test count:
 
@@ -314,23 +314,23 @@ python3 -B tests/unit_capstone_backend_suite.py
 The required runner intentionally fails on zero tests and skipped mandatory
 tests.
 
-### “A workflow script failed because protected state is missing”
+### "A workflow script failed because protected state is missing"
 
 That is often the correct result. Provisioning, `/Library/GRRR`, VM identities,
 accounting stores, replay namespaces, and credentials are deliberately not
 auto-created.
 
-### “`scripts/verify-evidence` raised `FileNotFoundError: --help`”
+### "`scripts/verify-evidence` raised `FileNotFoundError: --help`"
 
 That script does not implement `--help`; it expects a positional evidence path.
 
-### “A report says `Cost: $0.00`”
+### "A report says `Cost: $0.00`"
 
 Do not treat that as settled zero spend. On this integrated branch it is a known
-historical presentation defect. Unknown accounting remains unknown; accepted
+historical presentation defect. Unknown accounting remains unknown. Accepted
 fail-closed report work is on `story/GRRR-n49g`.
 
-### “Can I run this as root?”
+### "Can I run this as root?"
 
 No. Root/VM provisioning belongs to separately reviewed parent-mediated
 installers and exact operator authorization. Do not execute checkout code as
@@ -375,7 +375,7 @@ accepted and still await an authorized epic merge.
 No. Jev is optional probabilistic prioritization. Deterministic and random
 baselines must remain usable without it.
 
-### Is Sean Chatman’s GraphLaw or Anti-Cheat Scorecard required?
+### Is Sean Chatman's GraphLaw or Anti-Cheat Scorecard required?
 
 No. They are optional evaluation candidates. GraphLaw is not integrated, and
 the Anti-Cheat Scorecard was evaluated as advisory only, not a mandatory gate.
